@@ -1,0 +1,14 @@
+<UserControl x:Class="DirectoryCopy.Components.SelectDirectoryComponent"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Component">
+    <StackPanel Orientation="Vertical"
+                DataContext="{Binding ElementName=Component}">
+        <Label Content="{Binding Path=Label, Mode=OneWay, UpdateSourceTrigger=PropertyChanged}"
+               Target="{Binding ElementName=Input_SourcePath}"/>
+        <TextBox x:Name="Input_SourcePath"
+                 Text="{Binding Path=Path, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+        <Button Content="Выбрать..."
+                Click="ButtonSelect_OnClick"/>
+    </StackPanel>
+</UserControl>
